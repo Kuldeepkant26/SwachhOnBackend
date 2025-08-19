@@ -54,9 +54,12 @@ app.use('/auth', authroute);
 
 
 
-app.listen(PORT, () => {
-    console.log(`App is listening on port ${PORT}`);
-});
+// Only listen when not in serverless environment
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        console.log(`App is listening on port ${PORT}`);
+    });
+}
 
 // Export the Express app for Vercel
 module.exports = app;
